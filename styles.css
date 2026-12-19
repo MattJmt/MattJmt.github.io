@@ -321,6 +321,16 @@ section[aria-labelledby="publications-heading"] {
     margin-bottom: 6px;
 }
 
+.publication-award {
+    font-size: var(--font-size-smaller);
+    color: #555;
+    margin: -2px 0 6px;
+}
+
+.publication-award .award-link {
+    color: var(--color-news-accent);
+}
+
 /* Abstract — CSS max-height transition */
 .abstract-content {
     max-height: 0;

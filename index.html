@@ -99,6 +99,7 @@
                 physics-based reinforcement learning to decode human intent and generate adaptive control
                 policies for real-world robotic deployment.
                 I am grateful to be supported by the Harvard Kenneth C. Griffin Fellowship, the
+                <a href='https://www.fnr.lu/funding-instruments/afr/'>FNR AFR PhD Fellowship</a>, the
                 <a href='https://fulbright-france.org/fr/dotation-arthur-sachs'>Arthur Sachs Fulbright Scholarship</a>,
                 and the <a href='https://worldwide.harvard.edu/jean-gaillard-memorial-fellowship-fund-france'>Jean Gaillard Memorial Fellowship</a>.
               </p>
@@ -155,8 +156,28 @@
           <h2>News</h2>
           <div class="news-scroll">
             <div class="news-item">
+              <span class="news-date">Dec 2026</span>
+              <span class="news-text">📄 <a href='https://arxiv.org/abs/2611.19153'>ImpedanceMimic</a> accepted to <strong>ICLR 2027</strong> (main conference)!</span>
+            </div>
+            <div class="news-item">
+              <span class="news-date">Dec 2026</span>
+              <span class="news-text">🏆 ImpedanceMimic won <a href='https://physworld-org.github.io/physworld.github.io/#awards'><strong>Best Paper Award</strong></a> at the PhysWorldAI workshop (NeurIPS 2026)!</span>
+            </div>
+            <div class="news-item">
+              <span class="news-date">Dec 2026</span>
+              <span class="news-text">🎤 Presented ImpedanceMimic at <strong>NeurIPS 2026</strong> in Paris (<a href='https://www.sim2science.com/papers.html'>Sim2Sci</a>) and remotely at <a href='https://physworld-org.github.io/physworld.github.io/'>PhysWorldAI</a>.</span>
+            </div>
+            <div class="news-item">
+              <span class="news-date">Dec 2026</span>
+              <span class="news-text">📰 <strong>Kempner Institute</strong> featured ImpedanceMimic: <a href='https://kempnerinstitute.harvard.edu/news/uncovering-the-hidden-intelligence-of-movement/'>Uncovering the Hidden Intelligence of Movement</a>.</span>
+            </div>
+            <div class="news-item">
               <span class="news-date">Nov 2026</span>
               <span class="news-text">📄 Our paper <a href='https://arxiv.org/abs/2611.19153'>ImpedanceMimic</a> is out, accepted at two <strong>NeurIPS 2026</strong> workshops!</span>
+            </div>
+            <div class="news-item">
+              <span class="news-date">Oct 2026</span>
+              <span class="news-text">🇱🇺 Awarded the <a href='https://www.fnr.lu/funding-instruments/afr/'><strong>FNR AFR PhD Fellowship</strong></a> from Luxembourg's National Research Fund.</span>
             </div>
             <div class="news-item">
               <span class="news-date">Oct 2026</span>
@@ -237,7 +258,7 @@
           <h2 id="publications-heading">Publications</h2>
 
           <div class="publication-item">
-            <div class="publication-tag">NeurIPS-W</div>
+            <div class="publication-tag">ICLR</div>
             <div class="publication-image">
                 <a href="https://impedancemimic.github.io/ImpedanceMimic/">
                 <img
@@ -251,12 +272,14 @@
               <p class="publication-authors">
                 <u>Matthias Jammot</u>, Pembe Gizem Özdil.
               </p>
-              <p class="publication-venue">Sim2Sci and PhysWorld AI Workshops, Advances in Neural Information Processing Systems (NeurIPS), 2026.</p>
+              <p class="publication-venue">International Conference on Learning Representations (ICLR), 2027.</p>
+              <p class="publication-award">🏆 <a class="award-link" href='https://physworld-org.github.io/physworld.github.io/#awards' target="_blank"><strong>Best Paper Award</strong></a>, PhysWorldAI · also at <a href='https://www.sim2science.com/papers.html' target="_blank">Sim2Sci</a> (NeurIPS 2026 Workshops)</p>
               <div class="pub-links">
                 <button class="abstract-toggle" onclick="toggleAbstract(this)">Abstract</button>
                 <a class="abstract-toggle" href="https://arxiv.org/pdf/2611.19153" target="_blank">PDF</a>
                 <a class="abstract-toggle" href="https://impedancemimic.github.io/ImpedanceMimic/" target="_blank">Project Page</a>
                 <a class="abstract-toggle" href="https://github.com/ImpedanceMimic/ImpedanceMimic" target="_blank">Code</a>
+                <a class="abstract-toggle" href="https://kempnerinstitute.harvard.edu/news/uncovering-the-hidden-intelligence-of-movement/" target="_blank">Kempner News</a>
               </div>
               <div class="abstract-content">
                 Recovering the forces behind a motion is ill-posed: different controllers can reproduce the same movement while generating different contact forces. Physics-based motion imitation resolves this ambiguity through simulation, but relies on fixed-gain proportional–derivative (PD) control. We show that fixed gains impose a trade-off between motion and force tracking, as contact and swing place conflicting demands on joint stiffness and damping. We introduce ImpedanceMimic, a reinforcement-learning policy that modulates per-joint stiffness, damping, and position setpoints from motion and force measurements, but requires only motion at inference. Across 129 participants and six activities, ImpedanceMimic outperforms matched fixed-gain PD under every integration scheme, direct-torque, muscle-actuated and existing imitation controllers in kinematic and force fidelity, approaching a dedicated motion-to-force regressor. By expressing gains as scaled inertia priors, a single policy controls subject-specific biomechanical models without explicit anthropometric input and transfers zero-shot to unseen humans and a simulated humanoid robot. The learned impedance forms a low-dimensional representation of motor state, shared across bodies, that generalizes to withheld activities: stiffness scales with load, and damping anticipates unloading.

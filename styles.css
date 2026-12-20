@@ -381,6 +381,188 @@ section[aria-labelledby="publications-heading"] {
     color: var(--color-link-hover);
 }
 
+/* Honors & Awards */
+section[aria-labelledby="awards-heading"] {
+    margin-bottom: var(--spacing-section);
+}
+
+.awards-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 32px;
+    align-items: center;
+    margin-top: 10px;
+}
+
+/* Collage: 2 large + 2 small photos, slightly off-grid. Slots: 0 top-left
+   (large), 1 top-right (small), 2 bottom-right (large), 3 bottom-left (small).
+   Positions are % of the panel so it scales on phones. */
+.awards-collage {
+    --spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+    position: relative;
+    aspect-ratio: 360 / 350;
+}
+
+.award-tile {
+    position: absolute;
+    aspect-ratio: 1;
+    left: 9.4%;
+    top: 60%;
+    width: 30.6%;
+    opacity: 0;
+    transform: scale(0.7);
+    transition:
+        left 0.9s var(--spring),
+        top 0.9s var(--spring),
+        width 0.9s var(--spring),
+        transform 0.9s var(--spring),
+        opacity 0.5s ease;
+}
+
+.award-tile[data-slot="0"],
+.award-tile[data-slot="enter"] {
+    left: 0;
+    top: 1.7%;
+    width: 47.2%;
+}
+
+.award-tile[data-slot="1"],
+.award-tile[data-slot="out1"] {
+    left: 54.4%;
+    top: 8.6%;
+    width: 30.6%;
+}
+
+.award-tile[data-slot="2"],
+.award-tile[data-slot="enter2"] {
+    left: 48.9%;
+    top: 48.6%;
+    width: 47.2%;
+}
+
+.award-tile[data-slot="0"],
+.award-tile[data-slot="1"],
+.award-tile[data-slot="2"],
+.award-tile[data-slot="3"] {
+    opacity: 1;
+    transform: none;
+}
+
+.award-tile[data-slot="0"] { z-index: 4; }
+.award-tile[data-slot="1"] { z-index: 2; }
+.award-tile[data-slot="2"] { z-index: 3; }
+.award-tile[data-slot="3"] { z-index: 1; }
+
+.award-tile[data-slot="enter"],
+.award-tile[data-slot="enter2"] {
+    z-index: 5;
+    opacity: 0;
+    transform: scale(0.6) rotate(-6deg);
+}
+
+.award-tile[data-slot="enter2"] {
+    transform: scale(0.6) rotate(6deg);
+}
+
+/* Small photos leave outward: top-right one up and right, bottom-left one down and left */
+.award-tile[data-slot="out1"] {
+    z-index: 0;
+    transform: scale(0.7) translate(12%, -12%);
+}
+
+.award-tile[data-slot="out"] {
+    z-index: 0;
+    transform: scale(0.7) translate(-12%, 12%);
+}
+
+.award-tile-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f0f0f0;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    animation: award-drift 7s ease-in-out infinite alternate;
+}
+
+.award-tile:nth-child(2n) .award-tile-inner {
+    animation-duration: 8.5s;
+    animation-delay: -3s;
+}
+
+.award-tile:nth-child(3n) .award-tile-inner {
+    animation-duration: 6s;
+    animation-delay: -1.5s;
+}
+
+.award-tile:nth-child(5n) .award-tile-inner {
+    animation-duration: 9.5s;
+    animation-delay: -4s;
+}
+
+@keyframes award-drift {
+    from { transform: translate(0, 0); }
+    to { transform: translate(3px, -5px); }
+}
+
+.award-tile-inner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.award-tile-empty {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    color: #c8c8c8;
+    font-size: 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .award-tile {
+        transition-duration: 0.01s;
+    }
+
+    .award-tile-inner {
+        animation: none;
+    }
+}
+
+/* List: one column, rows with a photo on show get a light accent wash */
+.awards-list {
+    list-style: none;
+    padding: 0;
+}
+
+.awards-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: var(--font-size-small);
+    transition: background-color 0.4s ease;
+}
+
+.awards-list li.is-shown {
+    background: rgba(217, 48, 80, 0.08);
+}
+
+.award-name {
+    min-width: 0;
+}
+
+.award-year {
+    flex-shrink: 0;
+    font-size: var(--font-size-smaller);
+    color: #777;
+}
+
 /* Utilities */
 .code-font {
     font-family: var(--font-family-mono);
@@ -462,6 +644,18 @@ section[aria-labelledby="publications-heading"] {
     .publication-item .publication-content {
         grid-column: 1;
         grid-row: 3;
+    }
+
+    /* Awards: collage above the list */
+    .awards-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .awards-collage {
+        order: -1;
+        width: min(300px, 100%);
+        margin: 0 auto;
     }
 }
 

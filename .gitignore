@@ -1,1 +1,5 @@
 et --hard
+
+# Original award photos: the site only uses the .webp versions
+assets/awards/*
+!assets/awards/*.webp
